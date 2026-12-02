@@ -49,7 +49,7 @@ def run():
 	else:
 		for temp_py in advent_list:
 			print("Day", temp_py.day_num, ":", temp_py.run())
-	
+
 if __name__ == "__main__":
 	import timing
 	timing.run()

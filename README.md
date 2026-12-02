@@ -15,10 +15,14 @@
 - 2023 : 20/25 days complete in Golang 1.21.
 - 2024 : 9/25 days complete in CSharp 9.0.
 - 2025 : 9/12 days complete in Kotlin 2.2.
+- 2026 : 2/12 days complete in Roc 0.1.0.
+- 2027 : [TODO] Koka.
+- 2028 : [TODO] Odin.
+- 2029 : [TODO] Par.
 
-106 total days finished.
+108 total days finished.
 
-9100+ SLOC in total.
+9400+ SLOC in total.
 
 ## Requirements
 
@@ -35,7 +39,10 @@
   - "dotnet" as a recognized terminal command.
 
 - Kotlin >=2.2 installed.
-    - "kotlin" as a recognized terminal command.
+  - "kotlin" as a recognized terminal command.
+
+- Roc >=0.1.0 installed.
+	- "roc" as a recognized terminal command.
 
 ## Directory
 
@@ -70,10 +77,19 @@ The year written in CSharp contains the following structure:
 The year written in Kotlin contains the following structure:
 
 - /input/day\*.txt : Holds the inputs in text files.
-- /day\*.kt : Code that solves both parts of the day from the input held in "/input".
-- /day.kt : Holds the type signature for days.
-- /timing.kt : Code that times every solution for both parts and prints the average.
-- /tool.go : Code that provides for various utility and misc functions.
+- /src/day\*.kt : Code that solves both parts of the day from the input held in "/input".
+- /src/day.kt : Holds the type signature for days.
+- /src/timing.kt : Code that times every solution for both parts and prints the average.
+- /src/tool.kt : Code that provides for various utility and misc functions.
+
+The year written in Roc contains the following structure:
+
+- /Test/Day\*.txt : Holds the test inputs in text files.
+- /Input/Day\*.txt : Holds the inputs in text files.
+- /Day\*.roc : Code that solves both parts of the day from the input held in "/input".
+- /Day.roc : Holds the type signature for days.
+- /Timing.roc : Code that times every solution for both parts and prints the average.
+- /Tool.roc : Code that provides for various utility and misc functions.
 
 Additionally, year 2019 includes the following files:
 

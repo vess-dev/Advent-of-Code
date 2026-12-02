@@ -7,5 +7,6 @@ cd 2022 & cargo run --release & cd ..
 cd 2023 & go run . & cd ..
 cd 2024 & dotnet run aoc2024.csproj & cd ..
 cd 2025 & call run.bat & cd ..
+cd 2026 & roc Timing.roc & cd ..
 pause
 exit
