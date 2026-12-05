@@ -15,14 +15,14 @@
 - 2023 : 20/25 days complete in Golang 1.21.
 - 2024 : 9/25 days complete in CSharp 9.0.
 - 2025 : 9/12 days complete in Kotlin 2.2.
-- 2026 : 2/12 days complete in Roc 0.1.0.
+- 2026 : 3/12 days complete in Roc 0.1.0.
 - 2027 : [TODO] Koka.
 - 2028 : [TODO] Odin.
 - 2029 : [TODO] Par.
 
-108 total days finished.
+109 total days finished.
 
-9400+ SLOC in total.
+9500+ SLOC in total.
 
 ## Requirements
 

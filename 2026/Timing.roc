@@ -8,6 +8,7 @@ import Tool exposing [print!, stringy]
 
 import Day1
 import Day2
+import Day3
 
 clock! = |in_day!, in_count| {
 	var $time_total = 0.0
@@ -23,7 +24,8 @@ clock! = |in_day!, in_count| {
 main! = |in_args| {
 	advent_list = [
 		|| stringy(Day1.run()),
-		|| stringy(Day2.run())
+		|| stringy(Day2.run()),
+		|| stringy(Day3.run!())
 	]
 	trial_count = 10
 	arg_list = in_args.map(|temp_arg| temp_arg.display())

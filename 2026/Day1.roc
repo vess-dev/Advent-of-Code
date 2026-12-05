@@ -1,11 +1,7 @@
-import "Test/Day1.txt" as input_test : Str
-import "Input/Day1.txt" as input_raw : Str
 import Tool exposing [parse_crash]
 
-alter_dict = |in_value| match in_value {
-	Err(Missing) => Ok(1),
-	Ok(temp_value) => Ok(temp_value + 1)
-}
+import "Test/Day1.txt" as input_test : Str
+import "Input/Day1.txt" as input_raw : Str
 
 Day1 := {}.{
 
@@ -18,6 +14,10 @@ Day1 := {}.{
 
 	part1 = |in_clean, in_toggle| {
 		var $count_dict = Dict.empty()
+		alter_dict = |in_entry| match in_entry {
+			Err(Missing) => Ok(1),
+			Ok(temp_value) => Ok(temp_value + 1)
+		}
 		for temp_num in in_clean {
 			$count_dict = $count_dict.update(temp_num, alter_dict)
 		}

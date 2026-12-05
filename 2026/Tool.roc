@@ -1,7 +1,7 @@
 import cli.Monotonic
 import cli.Stdout
 
-Tool := {}.{
+Tool := [].{
 
 	count = |in_list, in_target| {
 		in_list.count_if(|temp_value| temp_value == in_target)
@@ -12,7 +12,7 @@ Tool := {}.{
 	}
 
 	debugl! = |in_list| {
-  		_ = Stdout.line!(Str.join_with(in_list.map(|temp_value| Str.inspect(temp_value)), ", "))
+		_ = Stdout.line!(in_list.map(|temp_value| Str.inspect(in_value)).join_with(", "))
 	}
 
 	get_crash = |in_dict, in_key| {
@@ -22,9 +22,14 @@ Tool := {}.{
 		}
 	}
 
+	pairs = |in_list|
+	in_list.map_with_index(|temp_item, temp_index|
+		in_list.drop_first(temp_index + 1)
+		.map(|temp_y| (temp_item, temp_y)))
+	.join()
+
 	parse_crash = |in_string, in_parse| {
-		parse_result = in_parse(in_string)
-		match parse_result {
+		match in_parse(in_string) {
 			Ok(temp_num) => temp_num,
 			Err(_) => crash("unreachable")
 		}
@@ -35,8 +40,7 @@ Tool := {}.{
 	}
 
 	printl! = |in_list| {
-		_ = Stdout.line!(Str.join_with(in_list.map(|temp_value| temp_value), ", "))
-
+		_ = Stdout.line!(in_list.map(|temp_value| Str.inspect(in_value)).join_with(", "))
 	}
 
 	runtime! = |in_value| {

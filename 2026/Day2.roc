@@ -1,5 +1,6 @@
-import "Input/Day2.txt" as input_raw : Str
 import Tool exposing [count, get_crash, parse_crash, str_to_list]
+
+import "Input/Day2.txt" as input_raw : Str
 
 tape_dict = Dict.from_list([
 		("r", 0),
@@ -8,7 +9,7 @@ tape_dict = Dict.from_list([
 		("g", 3),
 		("b", 4),
 		("v", 5)
-	])
+])
 tape_len = parse_crash(tape_dict.len(), U64.to_i8_try)
 
 Robot := {rob_pos: Str, rob_dist: U16}.{
@@ -28,7 +29,8 @@ Robot := {rob_pos: Str, rob_dist: U16}.{
 
 	travel = |self, in_target| {
 		rob_step = self.dist(in_target)
-		Robot.{ rob_pos: in_target, rob_dist: self.rob_dist + parse_crash(rob_step, I8.to_u16_try) }
+		rob_dist = self.rob_dist + parse_crash(rob_step, I8.to_u16_try)
+		Robot.{rob_pos: in_target, rob_dist}
 	}
 
 }
