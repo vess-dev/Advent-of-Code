@@ -22,21 +22,19 @@ import "Test/Day3q.txt" as input_3q : Str
 Grid(type_x, type_y, type_value) := {
 	grid_map: Set((type_x, type_y)),
 	grid_x: Dict(type_x, List((type_x, type_y))),
-	grid_y: Dict(type_y, List((type_x, type_y)))}
-.{
+}.{
 
-	empty = || Grid.{grid_map: Set.empty(), grid_x: Dict.empty(), grid_y: Dict.empty()}
+	empty = || Grid.{grid_map: Set.empty(), grid_x: Dict.empty()}
 
-	set = |self, in_key, in_value| {
-		(pos_x, pos_y) = in_key
+	set = |self, in_key| {
+		(_, pos_y) = in_key
 		alter_list = |in_entry| match in_entry {
 			Ok(temp_list) => Ok(temp_list.append(in_key)),
 			Err(Missing) => Ok([in_key]),
 		}
 		grid_map = self.grid_map.insert(in_key)
 		grid_x = self.grid_x.update(pos_y, alter_list)
-		grid_y = self.grid_y.update(pos_x, alter_list)
-		Grid.{grid_map, grid_x, grid_y}
+		Grid.{grid_map, grid_x}
 	}
 
 }
@@ -50,7 +48,7 @@ Day3 := {}.{
 			var $pos_x = 0
 			for temp_char in str_to_list(temp_line) {
 				if (temp_char == "#") {
-					$grid_handle = $grid_handle.set(($pos_x, $pos_y), temp_char)
+					$grid_handle = $grid_handle.set(($pos_x, $pos_y))
 				}
 				$pos_x = $pos_x + 1
 			}
